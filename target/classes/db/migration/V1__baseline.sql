@@ -1,0 +1,16 @@
+CREATE TABLE cartao (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  numero VARCHAR(32) NOT NULL,
+  senha_hash VARCHAR(80) NOT NULL,
+  saldo DECIMAL(15,2) NOT NULL,
+  versao BIGINT DEFAULT 0 NOT NULL,
+  CONSTRAINT uk_cartao_numero UNIQUE (numero)
+) ENGINE=InnoDB;
+
+CREATE TABLE transacao (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  cartao_id BIGINT NOT NULL,
+  valor DECIMAL(15,2) NOT NULL,
+  criada_em TIMESTAMP NOT NULL,
+  CONSTRAINT fk_transacao_cartao FOREIGN KEY (cartao_id) REFERENCES cartao(id)
+) ENGINE=InnoDB;

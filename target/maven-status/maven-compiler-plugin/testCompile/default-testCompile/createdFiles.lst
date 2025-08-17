@@ -1,0 +1,3 @@
+com/vr/miniautorizador/MiniAutorizadorApplicationTests.class
+com/vr/miniautorizador/integration/AutorizacaoIntegrationTest.class
+com/vr/miniautorizador/unit/CartaoDomainTest.class
